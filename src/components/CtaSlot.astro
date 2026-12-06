@@ -1,21 +1,9 @@
 ---
-import { LAUNCH_STATE, APP_STORE_URL } from '../config';
-import EmailCapture from './EmailCapture.astro';
-
-const { label = 'Get notified when Pillot launches', compact = false, availability = false } = Astro.props;
+import { APP_STORE_URL } from '../config';
 ---
-{
-  LAUNCH_STATE === 'prelaunch' ? (
-    <EmailCapture label={label} compact={compact} />
-  ) : (
-    <div class="cta-live">
-      <a class="badge" href={APP_STORE_URL}>
-        <img src="/appstore-badge.svg" alt="Download on the App Store" width="150" height="50" />
-      </a>
-      {availability && <p class="availability">For iPhone, in the United States.</p>}
-    </div>
-  )
-}
+<a class="badge" href={APP_STORE_URL}>
+  <img src="/appstore-badge.svg" alt="Download on the App Store" width="150" height="50" />
+</a>
 
 <style>
   .badge {
@@ -24,11 +12,5 @@ const { label = 'Get notified when Pillot launches', compact = false, availabili
     display: inline-block;
     padding: 6px;
     margin: -6px;
-  }
-
-  .availability {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 12px;
   }
 </style>

@@ -46,7 +46,8 @@ const faqs = [
     <p>FAQs</p>
   </div>
   {
-    faqs.slice(0, 4).map((faq) => (
+    // Account, caring for someone else, cost, missed dose.
+    [0, 1, 6, 3].map((i) => faqs[i]).map((faq) => (
       <details name="faq">
         <summary>
           <span class="q">{faq.q}</span>
@@ -145,10 +146,6 @@ const faqs = [
     border-bottom: 1px solid var(--hairline);
   }
 
-  details:last-of-type {
-    border-bottom: 0;
-  }
-
   summary {
     display: flex;
     align-items: center;
@@ -179,7 +176,7 @@ const faqs = [
   .mark::after {
     content: '';
     position: absolute;
-    background: var(--terracotta);
+    background: var(--green);
     transition: transform 0.2s ease;
   }
 

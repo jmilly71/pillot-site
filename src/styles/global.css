@@ -1,22 +1,26 @@
 :root {
-  --paper: #f4f0e8;
-  --paper-raised: #f6f2ea;
+  /* The app's design tokens (pillot-app src/theme/tokens.ts). Light: */
+  --paper: #fbfaf6;
   --card: #ffffff;
-  --ink: #1a1a1a;
-  --body: #5c564a;
-  --muted: #8a8275;
+  --ink: #0f1216;
+  --body: #606369;
+  --muted: #606369;
   --green: #185b37;
-  --green-deep: #2a7256;
-  --orange: #d2691e;
-  --terracotta: #c07661;
-  --sage: #93ae88;
-  --sage-tint: #dce2d2;
-  --khaki: #c5bc84;
-  --slate: #272833;
-  --slate-line: #4a4b58;
-  --slate-text: #c9cad4;
-  --hairline: #cfc7b4;
-  --hairline-soft: #d8d1c0;
+  /* Orange. The app's today-orange (#DD8A44) measures 2.6:1 on paper, under
+     the 3:1 large text needs, so light grounds use a deeper shade of the same
+     hue (3.4:1 on paper, 3.5:1 on white). Use it only for large text: 22px+
+     semibold or 24px+. On dark grounds the app value itself passes (6.8:1). */
+  --orange: #c8732f;
+  --orange-on-dark: #dd8a44;
+  --hairline: #e3e5e8;
+  /* Structural rules between panels: ink at a quarter, so they read on
+     paper and on the panel tints alike. */
+  --rule: color-mix(in srgb, var(--ink) 25%, transparent);
+  /* Dark ("Ink"), used for the privacy band: */
+  --night: #14141e;
+  --night-text: #a3a2b6;
+  --night-line: #3a3a4e;
+  --night-ink: #e7e7ef;
 
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -58,7 +62,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.12;
   margin: 0;
 }
@@ -97,13 +101,6 @@ input {
   border-top: 1px solid var(--hairline);
 }
 
-.eyebrow {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--terracotta);
-  letter-spacing: 0.01em;
-}
-
 .sec-head {
   border-bottom: 2px solid var(--ink);
   padding-bottom: 10px;
@@ -132,15 +129,6 @@ input {
   cursor: pointer;
 }
 
-.pill--green {
-  background: var(--green);
-  color: var(--paper);
-}
-
-.pill--green:hover {
-  background: var(--green-deep);
-}
-
 .pill--ink {
   background: var(--ink);
   color: var(--paper);
@@ -158,9 +146,12 @@ input {
 .prose > p, .prose > ul { max-width: 80ch; }
 
 .prose h1,
-.prose h2,
 .prose h3 {
   color: var(--ink);
+}
+
+.prose h2 {
+  color: var(--orange);
 }
 
 .prose h1 {
