@@ -6,6 +6,8 @@
   --body: #606369;
   --muted: #606369;
   --green: #185b37;
+  /* The app's today-orange (todayAccent): headline accents. */
+  --orange: #dd8a44;
   --hairline: #e3e5e8;
   /* Structural rules between panels: ink at a quarter, so they read on
      paper and on the panel tints alike. */
@@ -14,7 +16,6 @@
   --night: #14141e;
   --night-text: #a3a2b6;
   --night-line: #3a3a4e;
-  --night-green: #75b68c;
   --night-ink: #e7e7ef;
 
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
