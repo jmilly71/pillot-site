@@ -1,0 +1,68 @@
+---
+const steps = [
+  { id: 'scan', title: 'Scan', copy: 'Photograph the directions on your bottle.', alt: 'Pillot’s camera frames the prescription label.' },
+  { id: 'review', title: 'Review', copy: 'Check what Pillot read against the label.', alt: 'The label photo with its medication name, strength and directions.' },
+  { id: 'schedule', title: 'Schedule', copy: 'Choose when your morning reminder arrives.', alt: 'The morning dose in Pillot’s daily schedule.' },
+];
+---
+<div class="sheet">
+  <section class="lede">
+    <h1>From label to <i>schedule.</i></h1>
+    <p>Pillot is a private pillbox for iPhone. Start with a photo of the bottle you already have.</p>
+  </section>
+
+  <section class="walk" id="features" aria-label="From label to schedule">
+    {steps.map(step => (
+      <article class="leaf">
+        <div class="step-head">
+          <div><h2>{step.title}</h2><p>{step.copy}</p></div>
+          <img class="spot" src={`/walkthrough/${step.id}-art.webp`} alt="" width="724" height="724" />
+        </div>
+        <div class="device-bed">
+          <img class="shell" src={`/walkthrough/${step.id}-screen.webp`} alt={step.alt} width="800" height="1738" />
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="routine">
+    <div><h2>Your day in <i>view.</i></h2><p>See what’s due in Schedule and when you marked it in History. Open Pillot on iPhone Duo for a wider view of the same routine.</p></div>
+    <div class="formats">
+      <figure><img src="/walkthrough/history.webp" loading="lazy" alt="The time each dose was marked taken." /><figcaption>iPhone · History</figcaption></figure>
+      <figure><img src="/walkthrough/duo.webp" loading="lazy" alt="The morning schedule in the wider Duo layout." /><figcaption>iPhone Duo · Schedule</figcaption></figure>
+    </div>
+  </section>
+</div>
+<style>
+  .sheet { width: min(100%, 1820px); margin: auto; padding-inline: clamp(20px, 4.2vw, 84px); }
+  .lede, .routine { display: grid; align-items: center; gap: 5vw; }
+  .lede { grid-template-columns: 1fr minmax(210px, 26%); padding-block: clamp(32px, 4vw, 68px); }
+  .lede h1, .routine h2, .step-head h2 { font-family: var(--font-sans); font-weight: 550; line-height: 1.02; letter-spacing: -.065em; }
+  .lede h1 { font-size: clamp(50px, 6.2vw, 110px); }
+  .sheet i { font-family: var(--font-serif); font-weight: 440; }
+  .lede p, .routine p { font-size: clamp(16px, 1.2vw, 22px); line-height: 1.45; }
+  .walk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #45453f; }
+  .leaf { min-width: 0; display: flex; flex-direction: column; --tint: #f3d77e; }
+  .leaf + .leaf { border-left: 1px solid #a7a498; }
+  .leaf:nth-child(2) { --tint: #d9d1ec; }
+  .leaf:nth-child(3) { --tint: #b6d6eb; }
+  .step-head { display: grid; grid-template-columns: 1fr 36%; gap: 6px; align-items: center; padding-left: clamp(14px,1.65vw,30px); height: clamp(126px,10.5vw,184px); border-bottom: 1px solid #aba89b; }
+  .step-head h2 { font-size: clamp(30px,2.63vw,50px); }
+  .step-head p { margin-top: 8px; font-size: clamp(14px,1.05vw,18px); line-height: 1.32; max-width: 22ch; }
+  .spot { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: right bottom; mix-blend-mode: multiply; }
+  .device-bed { background: var(--tint); flex: 1; padding: clamp(20px,2vw,40px) 10px; }
+  .shell { display: block; margin: auto; width: min(75%,clamp(155px,18.2vw,296px)); height: auto; border: 4px solid #353530; border-radius: clamp(20px,2.3vw,38px); box-shadow: 2px 3px 0 #77776b, 7px 13px 17px -7px #36302655; }
+  .routine { padding-block: clamp(50px,7vw,125px); grid-template-columns: .82fr 1.62fr; }
+  .routine h2 { font-size: clamp(44px,4.8vw,90px); }
+  .routine p { max-width: 32ch; margin-top: 18px; }
+  .formats { display: grid; grid-template-columns: 24.5% 1fr; gap: 2vw; align-items: end; }
+  figure { margin: 0; } figure img { width: 100%; height: auto; border: 3px solid #33342e; border-radius: 16px; }
+  figcaption { font-size: .8rem; text-align: center; padding-top: 8px; }
+  @media(max-width:740px) {
+    .lede, .routine, .walk { grid-template-columns: 1fr; }
+    .lede { gap: 14px; } .lede p { max-width: 39ch; }
+    .leaf + .leaf { border-left: 0; border-top: 1px solid #a7a498; }
+    .step-head { grid-template-columns: 1fr 125px; }
+    .shell { width: clamp(180px,45vw,245px); }
+  }
+</style>
