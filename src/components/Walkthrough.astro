@@ -1,16 +1,19 @@
 ---
+import CtaSlot from './CtaSlot.astro';
+
 const steps = [
-  { id: 'scan', title: 'Scan', copy: 'Photograph the directions on your bottle.', alt: 'The camera frames a sample Lisinopril bottle with the label directions in view.' },
-  { id: 'review', title: 'Review', copy: 'Check what Pillot read against the label.', alt: 'The Lisinopril detail screen with front and back bottle photos and the label directions.' },
-  { id: 'schedule', title: 'Schedule', copy: 'Choose when your morning reminder arrives.', alt: 'The morning dose in Pillot’s daily schedule.' },
+  { id: 'scan', title: 'Scan', copy: 'Photograph the label.', alt: 'The camera frames a sample Lisinopril bottle with the label directions in view.' },
+  { id: 'review', title: 'Review', copy: 'Pillot flags what it isn’t sure about.', alt: 'The Lisinopril detail screen with front and back bottle photos and the label directions.' },
+  { id: 'schedule', title: 'Schedule', copy: 'Reminders arrive when each dose is due.', alt: 'The morning dose in Pillot’s daily schedule.' },
 ];
 ---
 <div class="sheet container">
   <section class="lede">
-    <h1><span class="sans">From label to</span> <span class="accent">schedule.</span></h1>
+    <h1><span class="sans">A private pillbox</span> <span class="accent">that fills itself.</span></h1>
+    <CtaSlot availability />
   </section>
 
-  <section class="walk" id="features" aria-label="From label to schedule">
+  <section class="walk" id="features" aria-label="How it works">
     {steps.map(step => (
       <article class="leaf">
         <div class="step-head">
@@ -25,7 +28,7 @@ const steps = [
   </section>
 
   <section class="routine">
-    <div><h2><span class="sans">Your day in</span> <span class="accent">view.</span></h2><p>See what’s due in Schedule and when you marked it in History. Open Pillot on iPhone Duo for a wider view of the same routine.</p></div>
+    <div><h2><span class="sans">Every dose,</span> <span class="accent">remembered.</span></h2><p>Taken, skipped or missed, day by day. Made for iPhone Duo, too.</p></div>
     <div class="formats">
       <figure><img src="/walkthrough/device-history.webp?v=3" width="900" height="1880" loading="lazy" alt="Cindy’s dose history on iPhone Pro Max." /><figcaption>iPhone · History</figcaption></figure>
       <figure><img src="/walkthrough/device-duo.webp?v=3" width="1590" height="1134" loading="lazy" alt="Cindy’s schedule on iPhone Duo in dark mode." /><figcaption>iPhone Duo · Schedule</figcaption></figure>
@@ -36,7 +39,7 @@ const steps = [
   .routine { display: grid; align-items: center; gap: 5vw; }
   .lede { padding-block: clamp(32px, 4vw, 68px); }
   .lede h1, .routine h2, .step-head h2 { font-family: var(--font-sans); font-weight: 550; line-height: 1.02; letter-spacing: -.065em; }
-  .lede h1 { font-size: clamp(50px, 6.2vw, 110px); }
+  .lede h1 { font-size: clamp(50px, 6.2vw, 110px); margin-bottom: clamp(20px, 2vw, 32px); }
   .sans { font-size: .883em; }
   .accent { color: var(--orange); font-family: var(--font-serif); font-weight: 400; }
   .routine p { font-size: clamp(16px, 1.2vw, 22px); line-height: 1.45; }
