@@ -21,8 +21,8 @@
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --container: 1040px;
-  --gutter: clamp(20px, 5vw, 48px);
+  --container: 1820px;
+  --gutter: clamp(20px, 4.2vw, 84px);
 }
 
 *,
@@ -152,9 +152,10 @@ input {
 }
 
 .prose {
-  max-width: 62ch;
   color: var(--body);
 }
+
+.prose > p, .prose > ul { max-width: 80ch; }
 
 .prose h1,
 .prose h2,
