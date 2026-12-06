@@ -7,7 +7,7 @@ const steps = [
 ---
 <div class="sheet container">
   <section class="lede">
-    <h1>From label to <i>schedule.</i></h1>
+    <h1><span class="sans">From label to</span> <span class="accent">schedule.</span></h1>
   </section>
 
   <section class="walk" id="features" aria-label="From label to schedule">
@@ -18,14 +18,14 @@ const steps = [
           <img class="spot" src={`/walkthrough/${step.id}-art.webp`} alt="" width="724" height="724" />
         </div>
         <div class="device-bed">
-          <img class="shell" src={`/walkthrough/device-${step.id}.webp?v=3`} alt={step.alt} width="816" height={step.id === 'scan' ? 1704 : 1699} />
+          <img class="shell" src={`/walkthrough/device-${step.id}.webp?v=4`} alt={step.alt} width="816" height={step.id === 'scan' ? 1704 : 1699} />
         </div>
       </article>
     ))}
   </section>
 
   <section class="routine">
-    <div><h2>Your day in <i>view.</i></h2><p>See what’s due in Schedule and when you marked it in History. Open Pillot on iPhone Duo for a wider view of the same routine.</p></div>
+    <div><h2><span class="sans">Your day in</span> <span class="accent">view.</span></h2><p>See what’s due in Schedule and when you marked it in History. Open Pillot on iPhone Duo for a wider view of the same routine.</p></div>
     <div class="formats">
       <figure><img src="/walkthrough/device-history.webp?v=3" width="900" height="1880" loading="lazy" alt="Cindy’s dose history on iPhone Pro Max." /><figcaption>iPhone · History</figcaption></figure>
       <figure><img src="/walkthrough/device-duo.webp?v=3" width="1590" height="1134" loading="lazy" alt="Cindy’s schedule on iPhone Duo in dark mode." /><figcaption>iPhone Duo · Schedule</figcaption></figure>
@@ -37,7 +37,8 @@ const steps = [
   .lede { padding-block: clamp(32px, 4vw, 68px); }
   .lede h1, .routine h2, .step-head h2 { font-family: var(--font-sans); font-weight: 550; line-height: 1.02; letter-spacing: -.065em; }
   .lede h1 { font-size: clamp(50px, 6.2vw, 110px); }
-  .sheet i { color: var(--orange); font-family: var(--font-serif); font-weight: 440; }
+  .sans { font-size: .883em; }
+  .accent { color: var(--orange); font-family: var(--font-serif); font-weight: 400; }
   .routine p { font-size: clamp(16px, 1.2vw, 22px); line-height: 1.45; }
   .walk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #45453f; }
   .leaf { min-width: 0; display: flex; flex-direction: column; --tint: #f3d77e; }

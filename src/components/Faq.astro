@@ -40,12 +40,13 @@ const faqs = [
   },
 ];
 ---
+{preview ? (
 <section id="faqs" class="container">
   <div class="sec-head">
-    {preview ? <p>FAQs</p> : <h1>FAQs</h1>}
+    <p>FAQs</p>
   </div>
   {
-    (preview ? faqs.slice(0, 4) : faqs).map((faq) => (
+    faqs.slice(0, 4).map((faq) => (
       <details name="faq">
         <summary>
           <span class="q">{faq.q}</span>
@@ -57,8 +58,14 @@ const faqs = [
       </details>
     ))
   }
-  {preview && <a class="all" href="/faqs">View all FAQs</a>}
+  <a class="all" href="/faqs">View all FAQs</a>
 </section>
+) : (
+  <article class="container prose">
+    <h1>FAQs</h1>
+    {faqs.map(({ q, a }) => <><h2>{q}</h2><p>{a}</p></>)}
+  </article>
+)}
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,7 +139,7 @@ const faqs = [
   }
 
   .all { display: inline-block; margin-block: 12px 24px; text-decoration: underline; text-underline-offset: 4px; }
-  h1 { font-size: clamp(30px,5vw,40px); }
+  article { padding-block: 48px 24px; }
 
   details {
     border-bottom: 1px solid var(--hairline);
