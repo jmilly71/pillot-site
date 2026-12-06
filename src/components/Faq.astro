@@ -1,4 +1,6 @@
 ---
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
 const faqs = [
   {
     q: 'Do I need an account, and does my data leave my phone?',
@@ -34,16 +36,16 @@ const faqs = [
   },
   {
     q: 'Is Pillot available on Android?',
-    a: "Not yet. Pillot is on iPhone for now, with Android planned for a later release. If you use Android, sign up for product updates below and we’ll let you know as soon as it’s ready.",
+    a: "Pillot is available on iPhone.",
   },
 ];
 ---
 <section id="faqs" class="container">
   <div class="sec-head">
-    <p>FAQs</p>
+    {preview ? <p>FAQs</p> : <h1>FAQs</h1>}
   </div>
   {
-    faqs.map((faq) => (
+    (preview ? faqs.slice(0, 4) : faqs).map((faq) => (
       <details name="faq">
         <summary>
           <span class="q">{faq.q}</span>
@@ -55,6 +57,7 @@ const faqs = [
       </details>
     ))
   }
+  {preview && <a class="all" href="/faqs">View all FAQs</a>}
 </section>
 
 <script>
@@ -127,6 +130,9 @@ const faqs = [
   section {
     padding-top: 44px;
   }
+
+  .all { display: inline-block; margin-block: 12px 24px; text-decoration: underline; text-underline-offset: 4px; }
+  h1 { font-size: clamp(30px,5vw,40px); }
 
   details {
     border-bottom: 1px solid var(--hairline);

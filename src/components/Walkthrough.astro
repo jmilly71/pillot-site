@@ -1,7 +1,7 @@
 ---
 const steps = [
-  { id: 'scan', title: 'Scan', copy: 'Photograph the directions on your bottle.', alt: 'Pillot’s camera frames the prescription label.' },
-  { id: 'review', title: 'Review', copy: 'Check what Pillot read against the label.', alt: 'The label photo with its medication name, strength and directions.' },
+  { id: 'scan', title: 'Scan', copy: 'Photograph the directions on your bottle.', alt: 'The Add a medication sheet with Scan with Camera selected as the primary option.' },
+  { id: 'review', title: 'Review', copy: 'Check what Pillot read against the label.', alt: 'The Lisinopril detail screen with front and back bottle photos and the label directions.' },
   { id: 'schedule', title: 'Schedule', copy: 'Choose when your morning reminder arrives.', alt: 'The morning dose in Pillot’s daily schedule.' },
 ];
 ---
@@ -18,7 +18,7 @@ const steps = [
           <img class="spot" src={`/walkthrough/${step.id}-art.webp`} alt="" width="724" height="724" />
         </div>
         <div class="device-bed">
-          <img class="shell" src={step.id === 'scan' ? '/walkthrough/scan-screen.webp' : `/walkthrough/cindy-${step.id}.webp`} alt={step.alt} width="800" height="1738" />
+          <img class="shell" src={`/walkthrough/device-${step.id}.webp`} alt={step.alt} width="816" height="1632" />
         </div>
       </article>
     ))}
@@ -27,8 +27,8 @@ const steps = [
   <section class="routine">
     <div><h2>Your day in <i>view.</i></h2><p>See what’s due in Schedule and when you marked it in History. Open Pillot on iPhone Duo for a wider view of the same routine.</p></div>
     <div class="formats">
-      <figure><img src="/walkthrough/cindy-history.webp" loading="lazy" alt="Cindy’s dose history on iPhone Pro Max." /><figcaption>iPhone · History</figcaption></figure>
-      <figure><img src="/walkthrough/cindy-duo-dark.webp" loading="lazy" alt="Cindy’s schedule on iPhone Duo in dark mode." /><figcaption>iPhone Duo · Schedule</figcaption></figure>
+      <figure><img src="/walkthrough/device-history.webp" width="900" height="1811" loading="lazy" alt="Cindy’s dose history on iPhone Pro Max." /><figcaption>iPhone · History</figcaption></figure>
+      <figure><img src="/walkthrough/device-duo.webp" width="1590" height="1137" loading="lazy" alt="Cindy’s schedule on iPhone Duo in dark mode." /><figcaption>iPhone Duo · Schedule</figcaption></figure>
     </div>
   </section>
 </div>
@@ -49,12 +49,12 @@ const steps = [
   .step-head p { margin-top: 8px; font-size: clamp(14px,1.05vw,18px); line-height: 1.32; max-width: 22ch; }
   .spot { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: right bottom; mix-blend-mode: multiply; }
   .device-bed { background: var(--tint); flex: 1; padding: clamp(20px,2vw,40px) 10px; }
-  .shell { display: block; margin: auto; width: min(75%,clamp(155px,18.2vw,296px)); height: auto; border: 4px solid #353530; border-radius: clamp(20px,2.3vw,38px); box-shadow: 2px 3px 0 #77776b, 7px 13px 17px -7px #36302655; }
+  .shell { display: block; margin: auto; width: min(75%,clamp(155px,18.2vw,296px)); height: auto; filter: drop-shadow(2px 5px 5px #36302630); }
   .routine { padding-block: clamp(50px,7vw,125px); grid-template-columns: .82fr 1.62fr; }
   .routine h2 { font-size: clamp(44px,4.8vw,90px); }
   .routine p { max-width: 32ch; margin-top: 18px; }
   .formats { display: grid; grid-template-columns: minmax(0,1320fr) minmax(0,2853fr); gap: 2vw; align-items: end; }
-  figure { margin: 0; } figure img { width: 100%; height: auto; border: 3px solid #33342e; border-radius: 16px; }
+  figure { margin: 0; } figure img { width: 100%; height: auto; filter: drop-shadow(0 4px 4px #26221928); }
   figcaption { font-size: .8rem; text-align: center; padding-top: 8px; }
   @media(max-width:740px) {
     .routine, .walk { grid-template-columns: 1fr; }
@@ -62,7 +62,6 @@ const steps = [
     .formats figure { grid-row: 1; }
     .formats figure:first-child { grid-column: 1 / span 36; z-index: 1; }
     .formats figure:last-child { grid-column: 23 / -1; }
-    .formats img { border-radius: clamp(9px,2vw,14px); box-shadow: 0 4px 12px #26221920; }
     .formats figcaption { display: none; }
     .leaf + .leaf { border-left: 0; border-top: 1px solid #a7a498; }
     .step-head { grid-template-columns: 1fr 125px; }
