@@ -9,13 +9,16 @@ const links = [
   { href: '/support', label: 'Support' },
 ];
 ---
-<header>
+<header data-menu="closed">
+  <!-- Marks JS as running before the nav is parsed, so phones hide the links
+       behind the menu button only when the button can open them. -->
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <div class="container bar">
     <a href="/" class="brand">
       <Mark size={24} />
       <span>Pillot</span>
     </a>
-    <nav aria-label="Main">
+    <nav id="site-menu" aria-label="Main">
       {
         links.map((link) => {
           const isCurrent = link.href === path;
@@ -32,8 +35,34 @@ const links = [
       }
     </nav>
     <a href={APP_STORE_URL} class="pill pill--ink cta">Get the app</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+      <span aria-hidden="true"></span>
+    </button>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('header')!;
+  const button = header.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const phone = window.matchMedia('(max-width: 640px)');
+
+  const setOpen = (open: boolean, returnFocus = false) => {
+    header.dataset.menu = open ? 'open' : 'closed';
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (!open && returnFocus) button.focus();
+  };
+
+  button.addEventListener('click', () => setOpen(header.dataset.menu !== 'open'));
+  header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.dataset.menu === 'open') setOpen(false, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (header.dataset.menu === 'open' && !header.contains(e.target as Node)) setOpen(false);
+  });
+  phone.addEventListener('change', () => setOpen(false));
+</script>
 
 <style>
   header {
@@ -84,17 +113,76 @@ const links = [
   .cta {
     font-size: 13px;
     padding: 8px 16px;
+    white-space: nowrap;
   }
 
+  .menu-btn {
+    display: none;
+  }
+
+  /* Phones: logo, Get the app, and a menu button. The links open in a panel
+     under the header, as full-width rows with 48px tap targets. Only when JS
+     runs; without it the links stay inline and wrap instead of overlapping. */
   @media (max-width: 640px) {
-    .bar { gap: 12px; }
-    nav { gap: 12px; font-size: 13px; }
-    .cta { padding: 8px 12px; white-space: nowrap; }
-  }
+    .bar { gap: 12px; padding-block: 10px; }
+    .cta { padding: 8px 14px; }
 
-  @media (max-width: 390px) {
-    .bar { flex-wrap: wrap; row-gap: 3px; padding-block: 8px; }
-    nav { order: 1; width: 100%; justify-content: flex-end; }
-    nav a { padding-block: 3px; }
+    :global(html:not(.js)) .bar { flex-wrap: wrap; }
+    :global(html:not(.js)) nav { order: 1; width: 100%; flex-wrap: wrap; gap: 4px 16px; }
+
+    :global(html.js) .menu-btn {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Two bars that cross into an X when open. */
+    .menu-btn span,
+    .menu-btn span::before {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 1px;
+      background: currentColor;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-btn span { position: relative; transform: translateY(-3px); }
+    .menu-btn span::before { content: ''; position: absolute; top: 6px; }
+    header[data-menu="open"] .menu-btn span { transform: rotate(45deg); }
+    header[data-menu="open"] .menu-btn span::before { transform: translateY(-6px) rotate(-90deg); }
+
+    :global(html.js) nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 4px var(--gutter) 12px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+      box-shadow: 0 18px 30px -24px rgba(15, 18, 22, 0.35);
+    }
+
+    :global(html.js) header[data-menu="open"] nav { display: flex; }
+
+    :global(html.js) nav a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    :global(html.js) nav a:last-child { border-bottom: 0; }
   }
 </style>
